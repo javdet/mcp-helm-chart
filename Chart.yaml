@@ -2,7 +2,7 @@
 apiVersion: v2
 kubeVersion: '>=1.21.0-0'
 name: mcp
-version: 0.7.0
+version: 0.7.1
 appVersion: '1.0.0'
 description: Universal Helm chart for deploying MCP servers in direct or proxy (supergateway) mode
 home: https://github.com/javdet/mcp-helm-chart
@@ -32,7 +32,5 @@ annotations:
       url: https://github.com/supercorp-ai/supergateway
   artifacthub.io/changes: |
     - kind: added
-      description: aiGateway.backend renders an Envoy Gateway Backend so the server can be listed in Envoy AI Gateway MCPRoutes
-    - kind: added
-      description: aiGateway.upstreamSecret renders the Secret with the bearer an MCPRoute injects upstream (key apiKey, stored in data so vault references resolve)
+      description: strategy value sets the Deployment update strategy, e.g. maxSurge 0 / maxUnavailable 1 to stop the old pod before the new one starts
   artifacthub.io/containsSecurityUpdates: "false"

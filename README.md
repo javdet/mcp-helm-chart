@@ -137,6 +137,7 @@ volumeMounts:
 | Parameter | Description | Default |
 |-----------|-------------|---------|
 | `replicaCount` | Number of pod replicas | `1` |
+| `strategy` | Deployment update strategy, e.g. `{type: RollingUpdate, rollingUpdate: {maxSurge: 0, maxUnavailable: 1}}`; empty keeps the Kubernetes default | `{}` |
 | `containerPort` | Port the MCP server listens on inside the container | `8080` |
 | `nameOverride` | Override the chart name | `""` |
 | `fullnameOverride` | Override the full release name | `""` |

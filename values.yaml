@@ -8,6 +8,17 @@ mode: direct
 ## @param replicaCount Number of pod replicas
 replicaCount: 1
 
+## @param strategy Deployment update strategy (apps/v1 DeploymentStrategy). Empty keeps the
+## Kubernetes default (RollingUpdate, maxSurge 25%, maxUnavailable 25%).
+## Example: stop the old pod before starting the new one, e.g. when the server holds a
+## single-writer lock or a ReadWriteOnce volume:
+##   strategy:
+##     type: RollingUpdate
+##     rollingUpdate:
+##       maxSurge: 0
+##       maxUnavailable: 1
+strategy: {}
+
 ## @param containerPort Port the MCP server listens on inside the container
 containerPort: 8080
 
