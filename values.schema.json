@@ -14,6 +14,24 @@
       "default": 1,
       "description": "Number of pod replicas"
     },
+    "strategy": {
+      "type": "object",
+      "default": {},
+      "description": "Deployment update strategy (apps/v1 DeploymentStrategy); empty keeps the Kubernetes default",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["RollingUpdate", "Recreate"]
+        },
+        "rollingUpdate": {
+          "type": "object",
+          "properties": {
+            "maxSurge": { "type": ["integer", "string"] },
+            "maxUnavailable": { "type": ["integer", "string"] }
+          }
+        }
+      }
+    },
     "containerPort": {
       "type": "integer",
       "minimum": 1,
